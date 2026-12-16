@@ -4,7 +4,7 @@ LearnHub is a responsive and interactive student learning portal developed using
 
 ## 🚀 Live Demo
 
-[Visit LearnHub](https://souvik-101-github.github.io/LearnHub-Student-Learning-Portal/)
+[Visit LearnHub](https://learnhub-student-learning-portal.vercel.app/)
 
 ## 📌 Project Overview
 
