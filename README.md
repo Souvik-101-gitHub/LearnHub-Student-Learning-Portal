@@ -73,7 +73,7 @@ LearnHub-Student-Learning-Portal/
 This project is deployed using GitHub Pages.
 
 **Live Website:**  
-https://souvik-101-github.github.io/LearnHub-Student-Learning-Portal/
+https://learnhub-student-learning-portal.vercel.app/
 
 ## 🎯 Learning Outcomes
 
