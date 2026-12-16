@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub — Student Learning Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <img src="assets/logo.svg" alt="LearnHub Logo" class="brand-icon" />
+        <span>LearnHub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#home" class="active">Dashboard</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#planner">Study Planner</a></li>
+          <li><a href="#support">Mentor Help</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="btn btn-secondary btn-sm">Dark Mode</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Student Learning Portal</span>
+          <h1>Master Web Development at Your Own Pace</h1>
+          <p>
+            Track enrolled courses, complete interactive lessons and quick quizzes, and organize
+            your weekly study goals in one responsive workspace.
+          </p>
+          <div class="hero-cta">
+            <a href="#courses" class="btn btn-primary">Explore Courses</a>
+            <button type="button" id="resetPortalBtn" class="btn btn-secondary">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <aside class="stats-grid" aria-label="Student Progress Summary">
+          <div class="stat-card">
+            <div class="stat-label">Enrolled Courses</div>
+            <div id="statEnrolled" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Lessons Completed</div>
+            <div id="statLessons" class="stat-value">0/0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Overall Progress</div>
+            <div id="statProgress" class="stat-value">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Study Goals</div>
+            <div id="statGoals" class="stat-value">0</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Interactive Course Catalog</h2>
+            <p>Search, filter, enroll, and open lessons with built-in progress tracking and quizzes.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="courseSearch" class="form-control search-input" placeholder="Search courses by title or topic..." aria-label="Search courses" />
+          <select id="levelFilter" class="form-control" aria-label="Filter by level">
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <select id="enrollFilter" class="form-control" aria-label="Filter by enrollment">
+            <option value="All">All Courses</option>
+            <option value="Enrolled">Enrolled Only</option>
+            <option value="Available">Available to Enroll</option>
+          </select>
+        </div>
+
+        <div id="courseGrid" class="course-grid"></div>
+      </div>
+    </section>
+
+    <section id="planner" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Personal Study Planner</h2>
+            <p>Create, edit, complete, and remove study goals with client-side validation.</p>
+          </div>
+        </div>
+
+        <div class="planner-layout">
+          <aside class="panel">
+            <h3 id="goalFormHeading">Add Study Goal</h3>
+            <form id="goalForm" novalidate>
+              <div class="form-group">
+                <label for="goalTitle">Goal Title</label>
+                <input type="text" id="goalTitle" class="form-control" placeholder="e.g., Practice CSS Grid" />
+                <div id="goalTitleError" class="error-text"></div>
+              </div>
+              <div class="form-group">
+                <label for="goalCourse">Course</label>
+                <select id="goalCourse" class="form-control">
+                  <option value="HTML5 & Semantic Web Architecture">HTML5 &amp; Semantic Web</option>
+                  <option value="Modern CSS: Box Model, Flexbox & Grid">Modern CSS: Flexbox &amp; Grid</option>
+                  <option value="JavaScript ES6+, DOM & Event Handling">JavaScript ES6+ &amp; DOM</option>
+                  <option value="Git Version Control & GitHub Pages">Git &amp; GitHub Pages</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="goalDate">Target Date</label>
+                <input type="date" id="goalDate" class="form-control" />
+                <div id="goalDateError" class="error-text"></div>
+              </div>
+              <div class="form-group">
+                <label for="goalNotes">Study Notes</label>
+                <textarea id="goalNotes" rows="3" class="form-control" placeholder="Key topics or exercises to finish..."></textarea>
+                <div id="goalNotesError" class="error-text"></div>
+              </div>
+              <div class="hero-cta">
+                <button type="submit" id="submitGoalBtn" class="btn btn-primary">Save Goal</button>
+                <button type="button" id="cancelGoalEditBtn" class="btn btn-secondary" style="display: none;">Cancel</button>
+              </div>
+            </form>
+          </aside>
+
+          <div id="goalList" class="goal-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section">
+      <div class="container">
+        <div class="panel contact-card">
+          <h3>Ask a Mentor</h3>
+          <form id="supportForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Enter your name" />
+                <div id="studentNameError" class="error-text"></div>
+              </div>
+              <div class="form-group">
+                <label for="studentEmail">Student Email</label>
+                <input type="email" id="studentEmail" class="form-control" placeholder="student@example.com" />
+                <div id="studentEmailError" class="error-text"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="supportMessage">Your Question</label>
+              <textarea id="supportMessage" rows="3" maxlength="300" class="form-control" placeholder="Describe what you need help with..."></textarea>
+              <div id="supportCharCount" class="char-counter">0 / 300 characters</div>
+              <div id="supportMsgError" class="error-text"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Question</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <span>LearnHub — Student Learning Portal</span>
+      <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Lesson & Quiz Modal -->
+  <div id="lessonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="lessonTitle">Course Title</h3>
+          <p id="lessonDesc" class="course-desc"></p>
+        </div>
+        <button type="button" id="closeLessonBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <ul id="moduleList" class="module-list"></ul>
+      <div class="quiz-box">
+        <h4 id="quizQuestion">Quiz Question</h4>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteGoalTitle">
+    <div class="modal-box">
+      <h3 id="deleteGoalTitle">Confirm Deletion</h3>
+      <p id="deleteGoalText" class="course-desc" style="margin: 10px 0 18px;">Are you sure?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
